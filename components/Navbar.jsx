@@ -21,16 +21,16 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const usuario = useAuthStore((s) => s.usuario);
-  const limparUsuario = useAuthStore((s) => s.limparUsuario);
+  const sairDaConta = useAuthStore((s) => s.sair);
   const [menuAberto, setMenuAberto] = useState(false);
 
   useEffect(() => setMenuAberto(false), [pathname]);
 
   if (SEM_NAVBAR.includes(pathname)) return null;
 
+  // LOGOUT (André): encerra a sessão no Back4App, limpa o Zustand e volta para o login
   async function sair() {
-    // TODO (André): chamar Parse.User.logOut() aqui antes de limpar o usuário
-    limparUsuario();
+    await sairDaConta();
     router.push("/login");
   }
 
@@ -65,6 +65,12 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-3">
+          {usuario && (
+            <span className="hidden lg:block text-right leading-tight">
+              <span className="block text-sm">{usuario.nome}</span>
+              <span className="block text-xs text-suave">{usuario.perfil}</span>
+            </span>
+          )}
           {usuario && (
             <span
               title={usuario.nome}
