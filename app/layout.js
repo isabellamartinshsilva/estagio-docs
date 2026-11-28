@@ -5,6 +5,7 @@ import "./globals.css";
 import Providers from "./providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ProtecaoDeRota from "@/components/ProtecaoDeRota";
 
 export const metadata = {
   title: "EstágioDocs | Gestão de Documentos de Estágio",
@@ -16,9 +17,11 @@ export default function RootLayout({ children }) {
     <html lang="pt-BR" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <Providers>
-          <Navbar />
-          <main className="flex-1 w-full">{children}</main>
-          <Footer />
+          <ProtecaoDeRota>
+            <Navbar />
+            <main className="flex-1 w-full">{children}</main>
+            <Footer />
+          </ProtecaoDeRota>
         </Providers>
       </body>
     </html>
