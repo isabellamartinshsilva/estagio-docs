@@ -9,9 +9,9 @@ Um sistema para organizar estágios e seus documentos (termos de compromisso, pl
 |---|---|
 | **Isabella Martins** | Dashboard (entidade *Aviso*), barra de navegação, README, deploy na Vercel e vídeo |
 | **Raisa Alves** | Telas de Empresas e detalhe da empresa (entidade *Empresa*), PDF da apresentação |
-| **João Pedro** | CRUD de Estágios (entidade *Estagio*) |
-| **Lucca** | CRUD de Documentos (entidade *Documento*) |
-| **André** | Login, cadastro, logout, esqueci minha senha, estado global do usuário (Zustand) e Orientadores (entidade *Orientador*) |
+| **João Pedro Couto** | CRUD de Estágios (entidade *Estagio*) |
+| **Lucca Matheus** | CRUD de Documentos (entidade *Documento*) |
+| **André Madruga** | Login, cadastro, logout, esqueci minha senha, estado global do usuário (Zustand) e Orientadores (entidade *Orientador*) |
 
 ## 🛠️ Tecnologias
 
