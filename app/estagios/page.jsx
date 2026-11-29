@@ -64,7 +64,7 @@ async function salvarEstagio(dados) {
   const Parse = getParse();
   const Estagio = Parse.Object.extend("Estagio");
   const obj = dados.id
-    ? Parse.Object.createWithoutData("Estagio", dados.id)
+         ? Estagio.createWithoutData(dados.id)
     : new Estagio();
 
   obj.set("aluno",        dados.aluno.trim());
@@ -80,7 +80,7 @@ async function salvarEstagio(dados) {
 
 async function excluirEstagio(id) {
   const Parse = getParse();
-  const obj = Parse.Object.createWithoutData("Estagio", id);
+   const obj = Parse.Object.extend("Estagio").createWithoutData(id);
   await obj.destroy();
 }
 
