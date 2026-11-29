@@ -23,6 +23,8 @@ async function buscarEmpresa(id) {
     cidade: empresa.get("cidade") || "—",
     area: empresa.get("area") || "—",
     contato: empresa.get("contato") || "—",
+    supervisor: empresa.get("supervisor") || "",
+    emailSupervisor: empresa.get("emailSupervisor") || "",
   };
 }
 
@@ -80,7 +82,7 @@ function DetalheEmpresa() {
           <PageHeader sobretitulo="Empresa" titulo={empresa.nome} subtitulo={empresa.area} />
 
           {/* Informações */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <div className="surgir rounded-3xl bg-empresa p-6">
               <p className="label !text-empresa-forte">Área</p>
               <p className="font-serif text-2xl">{empresa.area}</p>
@@ -97,6 +99,27 @@ function DetalheEmpresa() {
               <p className="label">Contato</p>
               <p className="font-serif text-2xl break-all">{empresa.contato}</p>
             </div>
+          </div>
+
+          {/* Supervisor de estágio: a pessoa da empresa que assina os documentos */}
+          <div className="surgir card mb-16 flex flex-col sm:flex-row sm:items-center gap-6">
+            <div className="grid place-items-center w-14 h-14 shrink-0 rounded-full bg-empresa text-empresa-forte font-serif text-2xl">
+              {empresa.supervisor ? empresa.supervisor[0].toUpperCase() : "?"}
+            </div>
+            <div className="flex-1">
+              <p className="label">Supervisor de estágio</p>
+              {empresa.supervisor ? (
+                <>
+                  <p className="font-serif text-3xl">{empresa.supervisor}</p>
+                  <p className="text-suave break-all">{empresa.emailSupervisor}</p>
+                </>
+              ) : (
+                <p className="text-suave">Nenhum supervisor cadastrado.</p>
+              )}
+            </div>
+            <p className="text-sm text-suave sm:max-w-xs">
+              É quem assina o Termo de Compromisso e os relatórios do estagiário.
+            </p>
           </div>
 
           {/* Estágios nesta empresa */}
