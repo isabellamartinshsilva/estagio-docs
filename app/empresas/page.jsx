@@ -22,6 +22,7 @@ async function buscarEmpresas() {
     nome: empresa.get("nome") || "Sem nome",
     cidade: empresa.get("cidade") || "",
     area: empresa.get("area") || "",
+    supervisor: empresa.get("supervisor") || "",
   }));
 }
 
@@ -103,6 +104,11 @@ export default function EmpresasPage() {
             <h2 className="font-serif text-3xl mt-6">{empresa.nome}</h2>
             <p className="text-suave mt-1">{empresa.area}</p>
             <p className="text-suave text-sm">{empresa.cidade}</p>
+            {empresa.supervisor && (
+              <p className="text-sm mt-4">
+                <span className="text-suave">Supervisor:</span> {empresa.supervisor}
+              </p>
+            )}
             <p className="text-sm text-empresa-forte mt-6 opacity-0 group-hover:opacity-100 transition">
               Ver detalhes →
             </p>
